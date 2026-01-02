@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="cad2c06e-7bc2-4abf-9e5d-a36d49629720" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="cicd-implFlow" doc:id="867eb0c8-8aa7-4e72-bb42-de6ce4d8fa78" >
+		<http:listener doc:name="Listener" doc:id="6af2a86d-f931-462c-b1a8-cb24a91f4d2f" config-ref="HTTP_Listener_config" path="/cicd"/>
+		<logger level="INFO" doc:name="Logger" doc:id="5b81feb3-74cb-4414-9876-0da36cdf891f" message="Request received"/>
+		<set-payload value='#["success"]' doc:name="Set Payload" doc:id="7483c72a-b771-4916-b1d5-f2cc447f2edb" />
+	</flow>
+</mule>
